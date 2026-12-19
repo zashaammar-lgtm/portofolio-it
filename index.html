@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dzaky Ammar Banu — Creative Web Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#047857',
+              700: '#065f46',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#d97706',
+            },
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            blob: 'blob 9s infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(24px, -30px) scale(1.05)' },
+              '66%': { transform: 'translate(-18px, 18px) scale(0.96)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-[#f4f7f5] text-slate-800 dark:bg-[#070d10] dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-600/15 dark:bg-emerald-500/15 rounded-full blur-3xl animate-blob"></div>
+    <div class="absolute top-1/3 -right-32 w-96 h-96 bg-teal-700/15 dark:bg-teal-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-amber-500/10 dark:bg-amber-500/10 rounded-full blur-3xl animate-blob" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <nav class="glass rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-lg shadow-slate-950/10">
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-800 via-emerald-600 to-teal-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-md shadow-emerald-900/30 group-hover:scale-105 transition-transform">
+            D
+          </div>
+          <span class="font-display font-bold text-lg tracking-tight">
+            Dzaky<span class="text-brand-500">.dev</span>
+          </span>
+        </a>
+
+        <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <li><a href="#home" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Beranda</a></li>
+          <li><a href="#about" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Tentang</a></li>
+          <li><a href="#skills" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Keahlian</a></li>
+          <li><a href="#projects" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Portofolio</a></li>
+          <li><a href="#experience" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Pengalaman</a></li>
+          <li><a href="#contact" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Kontak</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Ganti Tema"
+            class="p-2.5 rounded-xl bg-emerald-900/10 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors"
+          >
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+
+          <a
+            href="#contact"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-emerald-950/20 transition-all hover:-translate-y-0.5"
+          >
+            <span>Rekrut Saya</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka Menu"
+            class="md:hidden p-2.5 rounded-xl bg-emerald-900/10 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden mt-2 glass rounded-2xl p-4 shadow-xl">
+        <ul class="flex flex-col gap-2 text-sm font-medium">
+          <li><a href="#home" class="mobile-link block px-3 py-2 rounded-xl hover:bg-brand-500/10 hover:text-brand-500">Beranda</a></li>
+          <li><a href="#about" class="mobile-link block px-3 py-2 rounded-xl hover:bg-brand-500/10 hover:text-brand-500">Tentang</a></li>
+          <li><a href="#skills" class="mobile-link block px-3 py-2 rounded-xl hover:bg-brand-500/10 hover:text-brand-500">Keahlian</a></li>
+          <li><a href="#projects" class="mobile-link block px-3 py-2 rounded-xl hover:bg-brand-500/10 hover:text-brand-500">Portofolio</a></li>
+          <li><a href="#experience" class="mobile-link block px-3 py-2 rounded-xl hover:bg-brand-500/10 hover:text-brand-500">Pengalaman</a></li>
+          <li><a href="#contact" class="mobile-link block px-3 py-2 rounded-xl hover:bg-brand-500/10 hover:text-brand-500">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-700 dark:text-brand-400 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>Tersedia untuk Proyek Freelance &amp; Kolaborasi</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+            Halo, Saya <span class="text-gradient">Dzaky Ammar Banu</span>
+          </h1>
+
+          <div class="font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-600 dark:text-slate-300 h-10 flex items-center justify-center lg:justify-start">
+            <span>Seorang&nbsp;</span>
+            <span id="typing-text" class="text-slate-900 dark:text-white"></span>
+            <span class="cursor-blink"></span>
+          </div>
+
+          <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Saya merancang dan membangun pengalaman digital yang tenang, terstruktur, dan berkelas dengan memadukan teknologi web modern dan kode yang bersih.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#projects"
+              class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white font-semibold shadow-lg shadow-emerald-950/25 transition-all hover:-translate-y-0.5 flex items-center gap-2"
+            >
+              <span>Lihat Karya Saya</span>
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="#contact"
+              class="px-6 py-3.5 rounded-xl glass-card font-semibold hover:bg-emerald-900/5 dark:hover:bg-slate-800/80 transition-all hover:-translate-y-0.5 flex items-center gap-2"
+            >
+              <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
+              <span>Hubungi Saya</span>
+            </a>
+          </div>
+
+          <!-- Tombol Bulat Sosial Media: Instagram, GitHub, Dribbble -->
+          <div class="flex items-center justify-center lg:justify-start gap-3.5 pt-4">
+            <!-- Instagram -->
+            <a
+              href="https://www.instagram.com/_freakydzk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 hover:-translate-y-1 transition-all shadow-sm"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a
+              href="https://github.com/zashaammar-lgtm"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 hover:-translate-y-1 transition-all shadow-sm"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </a>
+
+            <!-- Dribbble -->
+            <a
+              href="https://dribbble.com/dzaky-ammar-banu"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dribbble"
+              class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 hover:-translate-y-1 transition-all shadow-sm"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"></path>
+                <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"></path>
+                <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96 animate-float">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-emerald-700 via-emerald-500 to-amber-400 rotate-6 opacity-50 blur-md"></div>
+            <div class="relative w-full h-full rounded-3xl glass-card p-3 flex flex-col items-center justify-center overflow-hidden shadow-2xl">
+              <img
+                src="WhatsApp Image 2026-06-15 at 20.18.01 (2).jpeg"
+                alt="Foto Dzaky Ammar Banu"
+                class="w-full h-full object-cover rounded-2xl"
+              />
+
+              <div class="absolute bottom-4 left-4 right-4 glass rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs font-semibold">
+                <span class="flex items-center gap-1.5 text-emerald-500">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> Open to Work
+                </span>
+                <span class="text-slate-500 dark:text-slate-400">Indonesia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Tentang Saya</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Mengubah Ide Menjadi Produk Digital Nyata</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-9 space-y-5 shadow-xl shadow-slate-950/5">
+            <h3 class="font-display text-2xl font-bold">Halo! Saya Dzaky Ammar Banu, seorang Frontend Developer &amp; Web Creator.</h3>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Dengan pengalaman selama 2 tahun membangun aplikasi web serta menyusun dokumentasi pembelajaran, saya berfokus pada antarmuka yang rapi, responsif, dan mudah dipahami.
+            </p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Selain mengembangkan website dan aplikasi, saya juga aktif merapikan catatan serta materi pembelajaran Bahasa Inggris dan Diniyyah agar lebih terstruktur.
+            </p>
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="downloadCV()"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Unduh Resume (CV)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-3xl p-6 text-center hover:-translate-y-1 transition-transform">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
+              </div>
+              <div class="font-display text-3xl sm:text-4xl font-extrabold text-gradient">2</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">Tahun Pengalaman</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center hover:-translate-y-1 transition-transform">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-teal-500/15 text-teal-500 flex items-center justify-center">
+                <i data-lucide="folder-check" class="w-6 h-6"></i>
+              </div>
+              <div class="font-display text-3xl sm:text-4xl font-extrabold text-gradient">10+</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">Proyek Selesai</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center hover:-translate-y-1 transition-transform">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <div class="font-display text-3xl sm:text-4xl font-extrabold text-gradient">2</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">Sertifikat</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 text-center hover:-translate-y-1 transition-transform">
+              <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-green-500/15 text-green-500 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+              </div>
+              <div class="font-display text-3xl sm:text-4xl font-extrabold text-gradient">100%</div>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 font-medium">Komitmen Kualitas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Keahlian &amp; Teknologi</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Tech Stack Andalan Saya</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Frontend -->
+          <div class="glass-card rounded-3xl p-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+                <i data-lucide="layout" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold">Frontend Dev</h3>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span>HTML5, CSS3 &amp; Tailwind</span>
+                  <span class="text-brand-500">95%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span>JavaScript (ES6+) &amp; TypeScript</span>
+                  <span class="text-brand-500">90%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span>React / Next.js</span>
+                  <span class="text-brand-500">88%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend & Tools -->
+          <div class="glass-card rounded-3xl p-7 space-y-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                <i data-lucide="terminal" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold">Backend &amp; Tools</h3>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span>Node.js &amp; REST API</span>
+                  <span class="text-amber-500">82%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-600 to-amber-400 rounded-full" style="width: 82%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span>Git, GitHub &amp; CI/CD</span>
+                  <span class="text-amber-500">90%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-600 to-amber-400 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span>Firebase &amp; Supabase</span>
+                  <span class="text-amber-500">84%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-600 to-amber-400 rounded-full" style="width: 84%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Portofolio Pilihan</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Karya Terbaik Saya</h2>
+          </div>
+
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white shadow-md shadow-emerald-950/20 transition-all">Semua</button>
+            <button type="button" data-filter="binggris" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card hover:text-brand-500 transition-all">B Inggris</button>
+            <button type="button" data-filter="app" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass-card hover:text-brand-500 transition-all">Aplikasi</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Perjalanan Karier</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Pengalaman &amp; Pendidikan</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Work Experience -->
+          <div class="space-y-6">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2.5">
+              <span class="p-2 rounded-xl bg-brand-500/15 text-brand-500">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
+              </span>
+              Pengalaman Belajar
+            </h3>
+
+            <div class="relative pl-6 border-l-2 border-brand-500/30 space-y-6">
+              <div class="relative glass-card rounded-2xl p-5">
+                <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-brand-500 ring-4 ring-[#f4f7f5] dark:ring-[#070d10]"></span>
+                <span class="text-xs font-semibold text-brand-500">2025 — Sekarang</span>
+                <h4 class="font-display font-bold text-lg mt-1">Frontend Web Developer</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Nusantara Digital Studio</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Mengembangkan antarmuka web modern, responsif, dan berkinerja tinggi serta menyusun dokumentasi proyek secara rapi.
+                </p>
+              </div>
+
+              <div class="relative glass-card rounded-2xl p-5">
+                <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-teal-500 ring-4 ring-[#f4f7f5] dark:ring-[#070d10]"></span>
+                <span class="text-xs font-semibold text-teal-500">2024 — 2025</span>
+                <h4 class="font-display font-bold text-lg mt-1">Junior Web Developer &amp; Content Organizer</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">KreatifTech Agency</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Membangun halaman web interaktif, mengelola struktur materi belajar, dan membantu dokumentasi kebutuhan klien.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificates -->
+          <div class="space-y-6">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2.5">
+              <span class="p-2 rounded-xl bg-amber-500/15 text-amber-500">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </span>
+              Sertifikat
+            </h3>
+
+            <div class="relative pl-6 border-l-2 border-amber-500/30 space-y-6">
+              <div class="relative glass-card rounded-2xl p-5">
+                <span class="absolute -left-[31px] top-6 w-3.5 h-3.5 rounded-full bg-amber-500 ring-4 ring-[#f4f7f5] dark:ring-[#070d10]"></span>
+                <span class="text-xs font-semibold text-amber-500">Sertifikat 01</span>
+                <h4 class="font-display font-bold text-lg mt-1">Web Development Fundamentals</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Dicoding Academy</p>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                  Sertifikasi pengembangan web modern menggunakan HTML, CSS, dan JavaScript dengan standar kode yang bersih.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="glass-card rounded-3xl p-7 sm:p-12 shadow-2xl relative overflow-hidden">
+          <div class="grid lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5 space-y-6">
+              <span class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Mari Berkolaborasi</span>
+              <h2 class="font-display text-3xl font-bold">Punya Ide Proyek Menarik?</h2>
+              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                Jangan ragu menghubungi saya untuk diskusi proyek, tawaran kerja, atau sekadar menyapa. Saya akan membalas dalam waktu 24 jam.
+              </p>
+
+              <div class="space-y-4 pt-2">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Email</p>
+                    <a href="mailto:dzakyammarbanu111@gmail.com" class="text-sm font-semibold hover:text-brand-500 transition-colors">
+                      dzakyammarbanu111@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Lokasi</p>
+                    <p class="text-sm font-semibold">Indonesia</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="contact-form" class="lg:col-span-7 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nama Lengkap</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="from_name"
+                    required
+                    placeholder="Budi Santoso"
+                    class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 text-sm transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Alamat Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="from_email"
+                    required
+                    placeholder="budi@email.com"
+                    class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 text-sm transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Subjek</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  required
+                  placeholder="Pembuatan Website / Kolaborasi Materi"
+                  class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 text-sm transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Pesan</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Ceritakan detail proyek atau kebutuhan Anda..."
+                  class="w-full px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-500 text-sm transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-950/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2"
+              >
+                <span>Kirim Pesan</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 <span class="font-semibold text-slate-800 dark:text-slate-200">Dzaky Ammar Banu</span>. Dibuat dengan penuh semangat &amp; kode bersih.</p>
+      <div class="flex items-center gap-5">
+        <a href="#home" class="hover:text-brand-500 transition-colors">Beranda</a>
+        <a href="#projects" class="hover:text-brand-500 transition-colors">Proyek</a>
+        <a href="#contact" class="hover:text-brand-500 transition-colors">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="modal-box" class="glass-card bg-white dark:bg-slate-900 max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl transform transition-all scale-95 opacity-0">
+      <div id="modal-banner" class="h-52 w-full flex items-center justify-center relative text-white">
+        <i id="modal-icon" data-lucide="sparkles" class="w-16 h-16 opacity-90"></i>
+        <button
+          id="close-modal"
+          type="button"
+          aria-label="Tutup Modal"
+          class="absolute top-4 right-4 p-2 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/15 text-brand-500"></span>
+          <span id="modal-year" class="text-xs text-slate-500"></span>
+        </div>
+        <h3 id="modal-title" class="font-display text-2xl font-bold"></h3>
+        <p id="modal-desc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"></p>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Teknologi / Materi</p>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Buka Materi / Demo</span>
+          </a>
+          <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl glass-card text-sm font-semibold flex items-center gap-2 hover:text-brand-500 transition-colors">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>Source Code</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="glass-card bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold">
+      <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-msg">Pesan berhasil terkirim!</span>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Kembali ke atas"
+    class="fixed bottom-6 left-6 z-40 p-3 rounded-xl bg-brand-600 text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-brand-700"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      // Ganti dengan Public Key dari akun EmailJS kamu
+      emailjs.init({
+        publicKey: 'ofCF3fQn67_G8yY9H',
+      });
+    })();
+  </script>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
