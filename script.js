@@ -143,7 +143,7 @@ const projectsData = [
   {
     id: 6,
     title: 'Certificate Web Development',
-    category: 'Certificate',
+    category: 'certificate',
     categoryLabel: 'Certificate',
     year: '2025',
     gradient: 'from-emerald-800 via-teal-800 to-slate-900',
