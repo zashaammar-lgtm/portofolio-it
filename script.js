@@ -81,7 +81,7 @@ const projectsData = [
     shortDesc: 'Materi speaking tentang perkenalan diri.',
     fullDesc: 'Ringkasan materi Speaking dan Tenses Bahasa Inggris tentang memperkenalkan diri serta poin penting untuk latihan cepat.',
     tags: ['B Inggris', 'Speaking'],
-    demoUrl: 'https://drive.google.com/file/d/1Sa3hXEqpHUxpx2zDIaUWVBrNLX0zcPMA/view?usp=drive_link',
+    demoUrl: 'vlog 1.mp4',
     repoUrl: '#',
   },
   {
@@ -95,7 +95,7 @@ const projectsData = [
     shortDesc: 'Materi speaking tentang aktifitas sehari-hari di Pondok.',
     fullDesc: 'Ringkasan materi Speaking dan Tenses Bahasa Inggris tentang memperkenalkan diri serta aktifitas harian di Pondok.',
     tags: ['B Inggris', 'Speaking'],
-    demoUrl: 'https://drive.google.com/file/d/1rUq37wrTBnD3UsbNInGJjiMk1GhutwU8/view?usp=drive_link',
+    demoUrl: 'vlog 2.mp4',
     repoUrl: '#',
   },
   {
@@ -109,7 +109,7 @@ const projectsData = [
     shortDesc: 'Materi speaking tentang Keluarga.',
     fullDesc: 'Ringkasan materi Speaking dan Tenses Bahasa Inggris tentang Keluarga.',
     tags: ['B Inggris', 'Speaking'],
-    demoUrl: 'https://drive.google.com/file/d/1d6UiG0-HNJPGlXJiBJi6MreKvb-DcBuB/view?usp=drive_link',
+    demoUrl: 'vlog 3.mp4',
     repoUrl: '#',
   },
   {
@@ -123,7 +123,7 @@ const projectsData = [
     shortDesc: 'Materi speaking tentang Drama.',
     fullDesc: 'Ringkasan materi Speaking dan Tenses Bahasa Inggris tentang Drama Pentas Perhutanan.',
     tags: ['B Inggris', 'Speaking'],
-    demoUrl: 'https://drive.google.com/file/d/1qmjXl2VCxYAGCALrAvhsfxJbkGMVevyB/view?usp=drive_link',
+    demoUrl: 'vlog 4.mp4',
     repoUrl: '#',
   },
   {
@@ -151,7 +151,7 @@ const projectsData = [
     shortDesc: 'Sertifikat penyelesaian kursus Web Development.',
     fullDesc: 'Bukti Kelulusan Kursus Web Development dengan tingkatan 6 Level.',
     tags: ['Menyelesaikan 6 Level Belajar Web Development'],
-    demoUrl: 'https://drive.google.com/file/d/12n8FNdFPmztcvc1D_HKStxfYIzxjDf8J/view?usp=drive_link',
+    demoUrl: 'sertifikat.png',
     repoUrl: 'https://github.com',
   },
   
